@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title><%= content_for(:title) || "ae_staff - 뉴스 스크랩 자동화" %></title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="application-name" content="ae_staff">
+    <meta name="mobile-web-app-capable" content="yes">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+
+    <%= yield :head %>
+
+    <link rel="icon" href="/icon.png" type="image/png">
+    <link rel="icon" href="/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/icon.png">
+
+    <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
+  </head>
+
+  <body>
+    <% if authenticated? %>
+      <nav class="navbar">
+        <div class="nav-brand">
+          <%= link_to "ae_staff", root_path %>
+        </div>
+        <div class="nav-menu">
+          <%= link_to "대시보드", root_path, class: "nav-link #{'active' if controller_name == 'dashboard'}" %>
+          <%= link_to "기사", articles_path, class: "nav-link #{'active' if controller_name == 'articles'}" %>
+          <%= link_to "키워드", keywords_path, class: "nav-link #{'active' if controller_name == 'keywords'}" %>
+          <%= link_to "뉴스 소스", news_sources_path, class: "nav-link #{'active' if controller_name == 'news_sources'}" %>
+          <%= link_to "알림 설정", alerts_path, class: "nav-link #{'active' if controller_name == 'alerts'}" %>
+        </div>
+        <div class="nav-user">
+          <span class="user-email"><%= current_user.email_address %></span>
+          <%= button_to "로그아웃", session_path, method: :delete, class: "btn btn-outline btn-sm" %>
+        </div>
+      </nav>
+    <% end %>
+
+    <% if flash[:notice] %>
+      <div class="flash flash-notice"><%= flash[:notice] %></div>
+    <% end %>
+    <% if flash[:alert] %>
+      <div class="flash flash-alert"><%= flash[:alert] %></div>
+    <% end %>
+
+    <main class="<%= 'container' if authenticated? %>">
+      <%= yield %>
+    </main>
+  </body>
+</html>
