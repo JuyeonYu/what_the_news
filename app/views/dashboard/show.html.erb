@@ -1,0 +1,49 @@
+<div class="page-header">
+  <h1 class="page-title">대시보드</h1>
+</div>
+
+<div class="stats-grid">
+  <div class="stat-card">
+    <div class="stat-value"><%= @keywords_count %></div>
+    <div class="stat-label">등록된 키워드</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-value"><%= @matched_articles_count %></div>
+    <div class="stat-label">매칭된 기사</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-value"><%= @news_sources_count %></div>
+    <div class="stat-label">뉴스 소스</div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-header">
+    <h2 class="card-title">최근 매칭된 기사</h2>
+    <%= link_to "전체 보기", articles_path, class: "btn btn-outline btn-sm" %>
+  </div>
+
+  <% if @recent_articles.any? %>
+    <% @recent_articles.each do |article| %>
+      <div class="article-item">
+        <div class="article-title">
+          <%= link_to article.title, article_path(article) %>
+        </div>
+        <div class="article-meta">
+          <span><%= article.news_source.name %></span>
+          <span><%= article.published_at&.strftime("%Y-%m-%d %H:%M") %></span>
+        </div>
+        <div class="article-keywords">
+          <% article.keywords.where(user_id: current_user.id).each do |keyword| %>
+            <span class="badge badge-primary"><%= keyword.name %></span>
+          <% end %>
+        </div>
+      </div>
+    <% end %>
+  <% else %>
+    <div class="empty-state">
+      <p>아직 매칭된 기사가 없습니다.</p>
+      <p><%= link_to "키워드를 등록", new_keyword_path %>하면 관련 기사를 자동으로 수집합니다.</p>
+    </div>
+  <% end %>
+</div>
