@@ -1,0 +1,29 @@
+<div class="page-header">
+  <h1 class="page-title"><%= @article.title %></h1>
+</div>
+
+<div class="card">
+  <div class="article-meta" style="margin-bottom: 1.5rem;">
+    <span><strong>출처:</strong> <%= @article.news_source.name %></span>
+    <span><strong>발행일:</strong> <%= @article.published_at&.strftime("%Y년 %m월 %d일 %H:%M") %></span>
+  </div>
+
+  <div style="margin-bottom: 1.5rem;">
+    <strong>매칭 키워드:</strong>
+    <% @matched_keywords.each do |keyword| %>
+      <%= link_to keyword.name, articles_path(keyword_id: keyword.id), class: "badge badge-primary" %>
+    <% end %>
+  </div>
+
+  <% if @article.content.present? %>
+    <div style="margin-bottom: 1.5rem; padding: 1rem; background: var(--gray-50); border-radius: 6px;">
+      <h3 style="margin-bottom: 0.5rem; font-size: 0.875rem; color: var(--gray-500);">요약</h3>
+      <p><%= @article.content %></p>
+    </div>
+  <% end %>
+
+  <div class="form-actions">
+    <%= link_to "원문 보기", @article.url, class: "btn btn-primary", target: "_blank" %>
+    <%= link_to "목록으로", articles_path, class: "btn btn-outline" %>
+  </div>
+</div>
