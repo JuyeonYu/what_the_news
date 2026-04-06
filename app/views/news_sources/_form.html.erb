@@ -1,0 +1,40 @@
+<%= form_with model: news_source do |f| %>
+  <% if news_source.errors.any? %>
+    <div class="error-messages">
+      <h4>오류가 발생했습니다</h4>
+      <ul>
+        <% news_source.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="form-group">
+    <%= f.label :name, "이름", class: "form-label" %>
+    <%= f.text_field :name, class: "form-input", required: true, autofocus: true, placeholder: "예: 테크크런치" %>
+  </div>
+
+  <div class="form-group">
+    <%= f.label :url, "RSS URL", class: "form-label" %>
+    <%= f.url_field :url, class: "form-input", required: true, placeholder: "https://example.com/rss.xml" %>
+    <p class="form-hint">RSS 피드의 URL을 입력하세요.</p>
+  </div>
+
+  <div class="form-group">
+    <%= f.label :source_type, "유형", class: "form-label" %>
+    <%= f.select :source_type, NewsSource.source_types.keys.map { |k| [k.humanize, k] }, {}, class: "form-select" %>
+  </div>
+
+  <div class="form-group">
+    <label class="form-checkbox">
+      <%= f.check_box :enabled %>
+      <span>활성화</span>
+    </label>
+  </div>
+
+  <div class="form-actions">
+    <%= f.submit news_source.persisted? ? "수정" : "추가", class: "btn btn-primary" %>
+    <%= link_to "취소", news_sources_path, class: "btn btn-outline" %>
+  </div>
+<% end %>
