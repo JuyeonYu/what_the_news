@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; line-height: 1.6; color: #333; }
+    .container { max-width: 600px; margin: 0 auto; padding: 20px; }
+    .header { background: #2563eb; color: white; padding: 20px; border-radius: 8px 8px 0 0; }
+    .content { background: #f9fafb; padding: 20px; border: 1px solid #e5e7eb; }
+    .article { background: white; padding: 15px; border-radius: 8px; margin: 15px 0; }
+    .keywords { display: inline-block; background: #dbeafe; color: #1d4ed8; padding: 4px 8px; border-radius: 4px; margin: 2px; font-size: 14px; }
+    .button { display: inline-block; background: #2563eb; color: white; padding: 12px 24px; text-decoration: none; border-radius: 6px; margin-top: 15px; }
+    .footer { text-align: center; padding: 20px; color: #6b7280; font-size: 12px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1 style="margin: 0;">키워드 알림</h1>
+    </div>
+    <div class="content">
+      <p>안녕하세요, <%= @user.email_address %>님</p>
+      <p>등록하신 키워드와 일치하는 새로운 기사가 발견되었습니다.</p>
+
+      <div class="article">
+        <h2 style="margin-top: 0;"><%= @article.title %></h2>
+        <p><strong>출처:</strong> <%= @article.news_source.name %></p>
+        <% if @article.published_at %>
+          <p><strong>발행일:</strong> <%= @article.published_at.strftime("%Y년 %m월 %d일 %H:%M") %></p>
+        <% end %>
+
+        <p><strong>매칭 키워드:</strong></p>
+        <% @keywords.each do |keyword| %>
+          <span class="keywords"><%= keyword.name %></span>
+        <% end %>
+
+        <% if @article.content.present? %>
+          <p style="margin-top: 15px; color: #4b5563;"><%= truncate(@article.content, length: 300) %></p>
+        <% end %>
+
+        <a href="<%= @article.url %>" class="button">기사 보기</a>
+      </div>
+    </div>
+    <div class="footer">
+      <p>이 이메일은 ae_staff 뉴스 스크랩 서비스에서 발송되었습니다.</p>
+    </div>
+  </div>
+</body>
+</html>

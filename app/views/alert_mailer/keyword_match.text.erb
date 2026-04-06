@@ -1,0 +1,23 @@
+키워드 알림 - ae_staff
+========================
+
+안녕하세요, <%= @user.email_address %>님
+
+등록하신 키워드와 일치하는 새로운 기사가 발견되었습니다.
+
+제목: <%= @article.title %>
+출처: <%= @article.news_source.name %>
+<% if @article.published_at %>
+발행일: <%= @article.published_at.strftime("%Y년 %m월 %d일 %H:%M") %>
+<% end %>
+매칭 키워드: <%= @keywords.map(&:name).join(", ") %>
+
+<% if @article.content.present? %>
+요약:
+<%= truncate(@article.content, length: 300) %>
+<% end %>
+
+기사 링크: <%= @article.url %>
+
+---
+이 이메일은 ae_staff 뉴스 스크랩 서비스에서 발송되었습니다.

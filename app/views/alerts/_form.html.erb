@@ -1,0 +1,53 @@
+<%= form_with model: alert do |f| %>
+  <% if alert.errors.any? %>
+    <div class="error-messages">
+      <h4>오류가 발생했습니다</h4>
+      <ul>
+        <% alert.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="form-group">
+    <%= f.label :alert_type, "알림 유형", class: "form-label" %>
+    <%= f.select :alert_type, [["이메일", "email"], ["웹훅", "webhook"]], {}, class: "form-select", id: "alert_type_select" %>
+  </div>
+
+  <div class="form-group" id="endpoint_group" style="<%= 'display: none;' unless alert.webhook? %>">
+    <%= f.label :endpoint, "웹훅 URL", class: "form-label" %>
+    <%= f.url_field :endpoint, class: "form-input", placeholder: "https://example.com/webhook" %>
+    <p class="form-hint">키워드 매칭 시 POST 요청을 보낼 URL을 입력하세요.</p>
+  </div>
+
+  <div class="form-group" id="email_info" style="<%= 'display: none;' if alert.webhook? %>">
+    <p class="form-hint">이메일 알림은 <strong><%= current_user.email_address %></strong>으로 발송됩니다.</p>
+  </div>
+
+  <div class="form-group">
+    <label class="form-checkbox">
+      <%= f.check_box :enabled %>
+      <span>활성화</span>
+    </label>
+  </div>
+
+  <div class="form-actions">
+    <%= f.submit alert.persisted? ? "수정" : "추가", class: "btn btn-primary" %>
+    <%= link_to "취소", alerts_path, class: "btn btn-outline" %>
+  </div>
+<% end %>
+
+<script>
+  document.getElementById('alert_type_select').addEventListener('change', function() {
+    const endpointGroup = document.getElementById('endpoint_group');
+    const emailInfo = document.getElementById('email_info');
+    if (this.value === 'webhook') {
+      endpointGroup.style.display = 'block';
+      emailInfo.style.display = 'none';
+    } else {
+      endpointGroup.style.display = 'none';
+      emailInfo.style.display = 'block';
+    }
+  });
+</script>

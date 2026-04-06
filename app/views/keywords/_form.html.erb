@@ -1,0 +1,31 @@
+<%= form_with model: keyword do |f| %>
+  <% if keyword.errors.any? %>
+    <div class="error-messages">
+      <h4>오류가 발생했습니다</h4>
+      <ul>
+        <% keyword.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="form-group">
+    <%= f.label :name, "키워드", class: "form-label" %>
+    <%= f.text_field :name, class: "form-input", required: true, autofocus: true, placeholder: "예: 삼성전자, AI, 스타트업" %>
+    <p class="form-hint">수집하고 싶은 뉴스 키워드를 입력하세요. Google News에서 자동으로 관련 기사를 수집합니다.</p>
+  </div>
+
+  <div class="form-group">
+    <label class="form-checkbox">
+      <%= f.check_box :enabled %>
+      <span>활성화</span>
+    </label>
+    <p class="form-hint">비활성화하면 해당 키워드로 뉴스를 수집하지 않습니다.</p>
+  </div>
+
+  <div class="form-actions">
+    <%= f.submit keyword.persisted? ? "수정" : "추가", class: "btn btn-primary" %>
+    <%= link_to "취소", keywords_path, class: "btn btn-outline" %>
+  </div>
+<% end %>
